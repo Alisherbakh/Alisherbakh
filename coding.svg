@@ -22,26 +22,42 @@
     </linearGradient>
     <clipPath id="win"><rect x="44" y="60" width="96" height="110" rx="4"/></clipPath>
     <style>
-      .swing{transform-origin:236px 0;animation:swing 5s ease-in-out infinite}
-      @keyframes swing{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+      .swing{transform-origin:236px 0;animation:swing 3s ease-in-out infinite}
+      @keyframes swing{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+      .fly{transform-box:fill-box;transform-origin:center;opacity:0;animation:fly 3s ease-out infinite}
+      .f2{animation-delay:.75s}.f3{animation-delay:1.5s}.f4{animation-delay:2.25s}
+      @keyframes fly{0%{transform:translate(0,0) scale(.5);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),-90px) scale(1.2);opacity:0}}
+      .ok{transform-box:fill-box;transform-origin:center;opacity:0;animation:ok 3s ease-out infinite}
+      @keyframes ok{0%,55%{opacity:0;transform:scale(.4)}62%{opacity:1;transform:scale(1.15)}68%,88%{opacity:1;transform:scale(1)}100%{opacity:0}}
+      .rgb{animation:rgb 2s linear infinite}
+      @keyframes rgb{0%{fill:#ff4d6d}25%{fill:#ffd166}50%{fill:#06d6a0}75%{fill:#4cc9f0}100%{fill:#ff4d6d}}
+      .neon{animation:neon 2s linear infinite}
+      @keyframes neon{0%{stroke:#ff4d6d}25%{stroke:#ffd166}50%{stroke:#06d6a0}75%{stroke:#4cc9f0}100%{stroke:#ff4d6d}}
       .flick{animation:flick 7s infinite}
       @keyframes flick{0%,90%,100%{opacity:1}91%{opacity:.55}92%{opacity:1}94%{opacity:.7}95%{opacity:1}}
-      .code{transform-box:fill-box;transform-origin:left;animation:type 6s steps(14) infinite}
-      .c2{animation-delay:.5s}.c3{animation-delay:1s}.c4{animation-delay:1.5s}.c5{animation-delay:2s}.c6{animation-delay:2.5s}
-      @keyframes type{0%{transform:scaleX(0)}40%,88%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+      .code{transform-box:fill-box;transform-origin:left;animation:type 3s steps(8) infinite}
+      .c2{animation-name:type2}.c3{animation-name:type3}.c4{animation-name:type4}.c5{animation-name:type5}.c6{animation-name:type6}
+      @keyframes type{0%{transform:scaleX(0)}8%,90%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+      @keyframes type2{0%,8%{transform:scaleX(0)}16%,90%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+      @keyframes type3{0%,16%{transform:scaleX(0)}24%,90%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+      @keyframes type4{0%,24%{transform:scaleX(0)}32%,90%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+      @keyframes type5{0%,32%{transform:scaleX(0)}40%,90%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+      @keyframes type6{0%,40%{transform:scaleX(0)}48%,90%{transform:scaleX(1)}100%{transform:scaleX(0)}}
       .cur{animation:blink 1s steps(2) infinite}
       @keyframes blink{50%{opacity:0}}
-      .hand{animation:tap .28s ease-in-out infinite alternate}
-      .hand2{animation:tap .28s ease-in-out .14s infinite alternate}
-      @keyframes tap{to{transform:translateY(2px)}}
-      .head{transform-origin:150px 205px;animation:nod 6s ease-in-out infinite}
-      @keyframes nod{0%,100%{transform:rotate(0)}50%{transform:rotate(2deg)}}
-      .breath{transform-origin:128px 290px;animation:breath 4s ease-in-out infinite}
-      @keyframes breath{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.012)}}
+      .hand{animation:tap .14s ease-in-out infinite alternate}
+      .hand2{animation:tap .14s ease-in-out .07s infinite alternate}
+      @keyframes tap{to{transform:translateY(3px)}}
+      .head{transform-origin:150px 205px;animation:nod .5s ease-in-out infinite}
+      @keyframes nod{0%,100%{transform:rotate(0)}50%{transform:rotate(6deg)}}
+      .breath{transform-origin:128px 290px;animation:breath .5s ease-in-out infinite}
+      @keyframes breath{0%,100%{transform:rotate(0)}50%{transform:rotate(1.5deg)}}
+      .foot{transform-origin:168px 346px;animation:foot .5s ease-in-out infinite}
+      @keyframes foot{50%{transform:rotate(-12deg)}}
       .steam{animation:steam 3.2s ease-in-out infinite;opacity:0}
       .s2{animation-delay:1.6s}
       @keyframes steam{0%{transform:translateY(0);opacity:0}30%{opacity:.5}100%{transform:translateY(-20px);opacity:0}}
-      .leaf{transform-origin:368px 300px;animation:sway 6s ease-in-out infinite}
+      .leaf{transform-origin:368px 300px;animation:sway 2.5s ease-in-out infinite}
       @keyframes sway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(2deg)}}
       .tw{animation:tw 3s ease-in-out infinite}
       .t2{animation-delay:1s}.t3{animation-delay:2s}
@@ -116,9 +132,25 @@
     <rect class="code c6" x="0" y="44" width="16" height="3" rx="1.5" fill="#c792ea"/>
     <rect class="cur" x="19" y="43" width="2" height="5" fill="#e6e9f0"/>
   </g>
+  <g class="ok">
+    <rect x="256" y="222" width="46" height="13" rx="6.5" fill="#06d6a0"/>
+    <text x="279" y="231.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="8" font-weight="700" fill="#0d1220">✓ BUILD OK</text>
+  </g>
 
-  <!-- keyboard -->
+  <!-- code symbols flying out of the monitor -->
+  <g font-family="Menlo,Consolas,monospace" font-weight="700" font-size="13">
+    <text class="fly" style="--dx:-30px" x="262" y="172" fill="#59c8ff">&lt;/&gt;</text>
+    <text class="fly f2" style="--dx:24px" x="290" y="168" fill="#c792ea">{ }</text>
+    <text class="fly f3" style="--dx:-12px" x="272" y="170" fill="#ffd166">AI</text>
+    <text class="fly f4" style="--dx:30px" x="296" y="172" fill="#06d6a0">⚡</text>
+  </g>
+
+  <!-- neon strip under the desk -->
+  <line class="neon" x1="190" y1="279" x2="330" y2="279" stroke-width="2.5" stroke-linecap="round" opacity=".9"/>
+
+  <!-- RGB keyboard -->
   <rect x="200" y="263" width="44" height="5" rx="1.5" fill="#3a4256"/>
+  <rect class="rgb" x="202" y="263.5" width="40" height="1.5" rx=".75"/>
 
   <!-- person (side view, facing right) -->
   <!-- far leg -->
@@ -126,7 +158,7 @@
   <path d="M174 346 H194" stroke="#e7e9ee" stroke-width="7" stroke-linecap="round"/>
   <!-- near leg -->
   <path d="M120 290 L170 290 L172 342" fill="none" stroke="#28354f" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M166 346 H190" stroke="#f5f6f8" stroke-width="8" stroke-linecap="round"/>
+  <path class="foot" d="M166 346 H190" stroke="#f5f6f8" stroke-width="8" stroke-linecap="round"/>
 
   <!-- far arm -->
   <path class="hand2" d="M140 226 L162 256 L204 260" fill="none" stroke="#2c3e63" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
