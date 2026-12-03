@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" width="420" height="420">
+  <defs>
+    <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe7a3" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffe7a3" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#4fd1ff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#4fd1ff" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .swing{transform-origin:210px 0;animation:swing 4s ease-in-out infinite}
+      @keyframes swing{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+      .flick{animation:flick 6s infinite}
+      @keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.4}94%{opacity:1}96%{opacity:.6}}
+      .line{transform-box:fill-box;transform-origin:left;animation:type 4.8s steps(12) infinite}
+      .l2{animation-delay:.6s}.l3{animation-delay:1.2s}.l4{animation-delay:1.8s}.l5{animation-delay:2.4s}
+      @keyframes type{0%{transform:scaleX(0)}45%,85%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+      .cur{animation:blink 1s steps(2) infinite}
+      @keyframes blink{50%{opacity:0}}
+      .steam{animation:steam 3s ease-in-out infinite;opacity:0}
+      .s2{animation-delay:1.5s}
+      @keyframes steam{0%{transform:translateY(0);opacity:0}30%{opacity:.6}100%{transform:translateY(-22px);opacity:0}}
+      .leaf{transform-origin:330px 300px;animation:sway 5s ease-in-out infinite}
+      @keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
+      .arm{transform-origin:178px 262px;animation:tap .35s ease-in-out infinite alternate}
+      .arm2{transform-origin:242px 262px;animation:tap .35s ease-in-out infinite alternate-reverse}
+      @keyframes tap{to{transform:translateY(3px)}}
+    </style>
+  </defs>
+
+  <rect width="420" height="420" rx="16" fill="#161a22"/>
+
+  <!-- lamp + light -->
+  <g class="swing">
+    <line x1="210" y1="0" x2="210" y2="92" stroke="#c9ced8" stroke-width="2"/>
+    <polygon class="flick" points="196,118 224,118 330,330 90,330" fill="url(#cone)"/>
+    <path d="M186 118 Q210 84 234 118 Z" fill="#e8553f"/>
+    <circle class="flick" cx="210" cy="120" r="6" fill="#ffe7a3"/>
+  </g>
+
+  <!-- floor -->
+  <line x1="60" y1="350" x2="360" y2="350" stroke="#2a3140" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- plant -->
+  <g class="leaf">
+    <path d="M330 300 C300 270 300 245 322 232 C334 255 336 280 330 300Z" fill="#2fa86b"/>
+    <path d="M330 300 C352 268 370 262 380 272 C368 292 350 300 330 300Z" fill="#37c27c"/>
+    <path d="M330 300 C322 262 336 236 352 226 C356 254 346 282 330 300Z" fill="#27935d"/>
+  </g>
+  <path d="M314 300 H346 L340 348 H320 Z" fill="#d9822b"/>
+
+  <!-- desk -->
+  <rect x="110" y="282" width="210" height="8" rx="3" fill="#3b4457"/>
+  <line x1="124" y1="290" x2="116" y2="350" stroke="#3b4457" stroke-width="5"/>
+  <line x1="306" y1="290" x2="314" y2="350" stroke="#3b4457" stroke-width="5"/>
+
+  <!-- person (back view) -->
+  <rect x="190" y="292" width="40" height="34" rx="6" fill="#2b3a55"/>
+  <rect x="192" y="322" width="10" height="26" fill="#e8553f"/>
+  <rect x="218" y="322" width="10" height="26" fill="#e8553f"/>
+  <path d="M184 270 Q210 236 236 270 L236 296 L184 296 Z" fill="#f2f2f2"/>
+  <circle cx="210" cy="232" r="20" fill="#f6c9a8"/>
+  <path d="M189 230 Q190 205 212 206 Q234 206 231 232 Q226 214 210 216 Q196 216 189 230Z" fill="#e8553f"/>
+  <rect class="arm" x="170" y="258" width="16" height="9" rx="4" fill="#f2f2f2"/>
+  <rect class="arm2" x="234" y="258" width="16" height="9" rx="4" fill="#f2f2f2"/>
+
+  <!-- laptop -->
+  <ellipse cx="210" cy="250" rx="80" ry="40" fill="url(#glow)"/>
+  <rect x="150" y="270" width="120" height="12" rx="3" fill="#8b93a7"/>
+
+  <!-- floating code window -->
+  <g transform="translate(40 40)">
+    <rect width="120" height="86" rx="8" fill="#0e1117" stroke="#2a3140"/>
+    <circle cx="12" cy="11" r="3" fill="#ff5f57"/><circle cx="22" cy="11" r="3" fill="#febc2e"/><circle cx="32" cy="11" r="3" fill="#28c840"/>
+    <rect class="line" x="10" y="24" width="70" height="5" rx="2" fill="#4fd1ff"/>
+    <rect class="line l2" x="18" y="36" width="84" height="5" rx="2" fill="#c792ea"/>
+    <rect class="line l3" x="18" y="48" width="56" height="5" rx="2" fill="#37c27c"/>
+    <rect class="line l4" x="26" y="60" width="66" height="5" rx="2" fill="#febc2e"/>
+    <rect class="line l5" x="10" y="72" width="40" height="5" rx="2" fill="#4fd1ff"/>
+    <rect class="cur" x="54" y="71" width="3" height="7" fill="#f2f2f2"/>
+  </g>
+
+  <!-- coffee -->
+  <rect x="282" y="266" width="16" height="16" rx="3" fill="#f2f2f2"/>
+  <path d="M298 270 q7 0 7 5 q0 5 -7 5" fill="none" stroke="#f2f2f2" stroke-width="2"/>
+  <path class="steam" d="M287 260 q-4 -6 0 -12" stroke="#c9ced8" stroke-width="2" fill="none"/>
+  <path class="steam s2" d="M293 260 q4 -6 0 -12" stroke="#c9ced8" stroke-width="2" fill="none"/>
+</svg>
