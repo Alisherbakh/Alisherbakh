@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./coding.svg" width="420" alt="Developer coding at a desk under a lamp" />
+  <img src="./coding.svg?v=3" width="420" alt="Developer coding at a desk under a lamp" />
 
   <h1>Full-Stack & AI Engineer</h1>
 
