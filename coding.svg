@@ -1,89 +1,174 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" width="420" height="420">
   <defs>
-    <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffe7a3" stop-opacity="0.55"/>
-      <stop offset="1" stop-color="#ffe7a3" stop-opacity="0"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#121722"/>
+      <stop offset="1" stop-color="#1a2030"/>
     </linearGradient>
-    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#4fd1ff" stop-opacity="0.35"/>
-      <stop offset="1" stop-color="#4fd1ff" stop-opacity="0"/>
+    <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffdf9e" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#ffdf9e" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="pool" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffdf9e" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#ffdf9e" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="screenGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#59c8ff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#59c8ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#1d2a4a"/>
+    </linearGradient>
+    <clipPath id="win"><rect x="44" y="60" width="96" height="110" rx="4"/></clipPath>
     <style>
-      .swing{transform-origin:210px 0;animation:swing 4s ease-in-out infinite}
-      @keyframes swing{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
-      .flick{animation:flick 6s infinite}
-      @keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.4}94%{opacity:1}96%{opacity:.6}}
-      .line{transform-box:fill-box;transform-origin:left;animation:type 4.8s steps(12) infinite}
-      .l2{animation-delay:.6s}.l3{animation-delay:1.2s}.l4{animation-delay:1.8s}.l5{animation-delay:2.4s}
-      @keyframes type{0%{transform:scaleX(0)}45%,85%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+      .swing{transform-origin:236px 0;animation:swing 5s ease-in-out infinite}
+      @keyframes swing{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+      .flick{animation:flick 7s infinite}
+      @keyframes flick{0%,90%,100%{opacity:1}91%{opacity:.55}92%{opacity:1}94%{opacity:.7}95%{opacity:1}}
+      .code{transform-box:fill-box;transform-origin:left;animation:type 6s steps(14) infinite}
+      .c2{animation-delay:.5s}.c3{animation-delay:1s}.c4{animation-delay:1.5s}.c5{animation-delay:2s}.c6{animation-delay:2.5s}
+      @keyframes type{0%{transform:scaleX(0)}40%,88%{transform:scaleX(1)}100%{transform:scaleX(0)}}
       .cur{animation:blink 1s steps(2) infinite}
       @keyframes blink{50%{opacity:0}}
-      .steam{animation:steam 3s ease-in-out infinite;opacity:0}
-      .s2{animation-delay:1.5s}
-      @keyframes steam{0%{transform:translateY(0);opacity:0}30%{opacity:.6}100%{transform:translateY(-22px);opacity:0}}
-      .leaf{transform-origin:330px 300px;animation:sway 5s ease-in-out infinite}
-      @keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
-      .arm{transform-origin:178px 262px;animation:tap .35s ease-in-out infinite alternate}
-      .arm2{transform-origin:242px 262px;animation:tap .35s ease-in-out infinite alternate-reverse}
-      @keyframes tap{to{transform:translateY(3px)}}
+      .hand{animation:tap .28s ease-in-out infinite alternate}
+      .hand2{animation:tap .28s ease-in-out .14s infinite alternate}
+      @keyframes tap{to{transform:translateY(2px)}}
+      .head{transform-origin:150px 205px;animation:nod 6s ease-in-out infinite}
+      @keyframes nod{0%,100%{transform:rotate(0)}50%{transform:rotate(2deg)}}
+      .breath{transform-origin:128px 290px;animation:breath 4s ease-in-out infinite}
+      @keyframes breath{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.012)}}
+      .steam{animation:steam 3.2s ease-in-out infinite;opacity:0}
+      .s2{animation-delay:1.6s}
+      @keyframes steam{0%{transform:translateY(0);opacity:0}30%{opacity:.5}100%{transform:translateY(-20px);opacity:0}}
+      .leaf{transform-origin:368px 300px;animation:sway 6s ease-in-out infinite}
+      @keyframes sway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(2deg)}}
+      .tw{animation:tw 3s ease-in-out infinite}
+      .t2{animation-delay:1s}.t3{animation-delay:2s}
+      @keyframes tw{0%,100%{opacity:.2}50%{opacity:1}}
+      .glow{animation:glow 3s ease-in-out infinite}
+      @keyframes glow{0%,100%{opacity:.8}50%{opacity:1}}
     </style>
   </defs>
 
-  <rect width="420" height="420" rx="16" fill="#161a22"/>
+  <rect width="420" height="420" rx="16" fill="url(#bg)"/>
 
-  <!-- lamp + light -->
-  <g class="swing">
-    <line x1="210" y1="0" x2="210" y2="92" stroke="#c9ced8" stroke-width="2"/>
-    <polygon class="flick" points="196,118 224,118 330,330 90,330" fill="url(#cone)"/>
-    <path d="M186 118 Q210 84 234 118 Z" fill="#e8553f"/>
-    <circle class="flick" cx="210" cy="120" r="6" fill="#ffe7a3"/>
+  <!-- window with night city -->
+  <g>
+    <rect x="40" y="56" width="104" height="118" rx="6" fill="#2a3346"/>
+    <g clip-path="url(#win)">
+      <rect x="44" y="60" width="96" height="110" fill="url(#sky)"/>
+      <circle cx="118" cy="80" r="8" fill="#f3efd8"/>
+      <circle cx="122" cy="77" r="7" fill="#0f1528"/>
+      <circle class="tw" cx="60" cy="74" r="1.2" fill="#fff"/>
+      <circle class="tw t2" cx="84" cy="88" r="1" fill="#fff"/>
+      <circle class="tw t3" cx="100" cy="68" r="1.1" fill="#fff"/>
+      <path d="M44 170 V136 H58 V120 H72 V142 H82 V112 H98 V134 H110 V126 H124 V146 H140 V170 Z" fill="#0a0e19"/>
+      <rect class="tw" x="86" y="118" width="3" height="4" fill="#ffd27a"/>
+      <rect class="tw t2" x="62" y="126" width="3" height="4" fill="#ffd27a"/>
+      <rect class="tw t3" x="114" y="132" width="3" height="4" fill="#ffd27a"/>
+      <rect x="91" y="124" width="3" height="4" fill="#ffd27a" opacity=".6"/>
+    </g>
+    <rect x="91" y="60" width="2" height="110" fill="#2a3346"/>
+    <rect x="44" y="114" width="96" height="2" fill="#2a3346"/>
   </g>
 
   <!-- floor -->
-  <line x1="60" y1="350" x2="360" y2="350" stroke="#2a3140" stroke-width="3" stroke-linecap="round"/>
+  <rect x="20" y="350" width="380" height="50" fill="#141926"/>
+  <line x1="20" y1="350" x2="400" y2="350" stroke="#2a3346" stroke-width="2"/>
+  <ellipse class="flick" cx="240" cy="350" rx="130" ry="10" fill="url(#pool)"/>
 
-  <!-- plant -->
-  <g class="leaf">
-    <path d="M330 300 C300 270 300 245 322 232 C334 255 336 280 330 300Z" fill="#2fa86b"/>
-    <path d="M330 300 C352 268 370 262 380 272 C368 292 350 300 330 300Z" fill="#37c27c"/>
-    <path d="M330 300 C322 262 336 236 352 226 C356 254 346 282 330 300Z" fill="#27935d"/>
+  <!-- hanging lamp -->
+  <g class="swing">
+    <line x1="236" y1="0" x2="236" y2="96" stroke="#9aa3b5" stroke-width="1.5"/>
+    <polygon class="flick" points="222,120 250,120 340,350 132,350" fill="url(#cone)"/>
+    <path d="M214 120 Q236 88 258 120 Z" fill="#d9573f"/>
+    <path d="M214 120 Q236 112 258 120" fill="none" stroke="#b9442f" stroke-width="2"/>
+    <ellipse class="flick" cx="236" cy="121" rx="8" ry="4" fill="#fff1c7"/>
   </g>
-  <path d="M314 300 H346 L340 348 H320 Z" fill="#d9822b"/>
+
+  <!-- chair -->
+  <g fill="#323b50">
+    <rect x="84" y="210" width="12" height="86" rx="6"/>
+    <rect x="84" y="290" width="74" height="10" rx="4"/>
+    <rect x="117" y="300" width="6" height="36" fill="#262d3d"/>
+    <path d="M94 344 L120 336 L146 344" stroke="#262d3d" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="94" cy="346" r="3.5" fill="#1b2130"/><circle cx="146" cy="346" r="3.5" fill="#1b2130"/>
+  </g>
 
   <!-- desk -->
-  <rect x="110" y="282" width="210" height="8" rx="3" fill="#3b4457"/>
-  <line x1="124" y1="290" x2="116" y2="350" stroke="#3b4457" stroke-width="5"/>
-  <line x1="306" y1="290" x2="314" y2="350" stroke="#3b4457" stroke-width="5"/>
+  <rect x="176" y="268" width="170" height="8" rx="2" fill="#5a4636"/>
+  <rect x="182" y="276" width="6" height="74" fill="#463628"/>
+  <rect x="334" y="276" width="6" height="74" fill="#463628"/>
 
-  <!-- person (back view) -->
-  <rect x="190" y="292" width="40" height="34" rx="6" fill="#2b3a55"/>
-  <rect x="192" y="322" width="10" height="26" fill="#e8553f"/>
-  <rect x="218" y="322" width="10" height="26" fill="#e8553f"/>
-  <path d="M184 270 Q210 236 236 270 L236 296 L184 296 Z" fill="#f2f2f2"/>
-  <circle cx="210" cy="232" r="20" fill="#f6c9a8"/>
-  <path d="M189 230 Q190 205 212 206 Q234 206 231 232 Q226 214 210 216 Q196 216 189 230Z" fill="#e8553f"/>
-  <rect class="arm" x="170" y="258" width="16" height="9" rx="4" fill="#f2f2f2"/>
-  <rect class="arm2" x="234" y="258" width="16" height="9" rx="4" fill="#f2f2f2"/>
-
-  <!-- laptop -->
-  <ellipse cx="210" cy="250" rx="80" ry="40" fill="url(#glow)"/>
-  <rect x="150" y="270" width="120" height="12" rx="3" fill="#8b93a7"/>
-
-  <!-- floating code window -->
-  <g transform="translate(40 40)">
-    <rect width="120" height="86" rx="8" fill="#0e1117" stroke="#2a3140"/>
-    <circle cx="12" cy="11" r="3" fill="#ff5f57"/><circle cx="22" cy="11" r="3" fill="#febc2e"/><circle cx="32" cy="11" r="3" fill="#28c840"/>
-    <rect class="line" x="10" y="24" width="70" height="5" rx="2" fill="#4fd1ff"/>
-    <rect class="line l2" x="18" y="36" width="84" height="5" rx="2" fill="#c792ea"/>
-    <rect class="line l3" x="18" y="48" width="56" height="5" rx="2" fill="#37c27c"/>
-    <rect class="line l4" x="26" y="60" width="66" height="5" rx="2" fill="#febc2e"/>
-    <rect class="line l5" x="10" y="72" width="40" height="5" rx="2" fill="#4fd1ff"/>
-    <rect class="cur" x="54" y="71" width="3" height="7" fill="#f2f2f2"/>
+  <!-- monitor (3/4 view) -->
+  <ellipse class="glow" cx="270" cy="210" rx="80" ry="60" fill="url(#screenGlow)"/>
+  <rect x="276" y="244" width="6" height="22" fill="#2b3142"/>
+  <path d="M262 266 H298" stroke="#2b3142" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="244,176 312,166 312,244 244,246" fill="#1f2433"/>
+  <polygon points="248,180 308,171 308,240 248,242" fill="#0d1220"/>
+  <g transform="translate(252 182) skewY(-8)">
+    <rect class="code" x="0" y="4" width="30" height="3" rx="1.5" fill="#59c8ff"/>
+    <rect class="code c2" x="6" y="12" width="40" height="3" rx="1.5" fill="#c792ea"/>
+    <rect class="code c3" x="6" y="20" width="26" height="3" rx="1.5" fill="#7fdb8a"/>
+    <rect class="code c4" x="12" y="28" width="34" height="3" rx="1.5" fill="#f5c26b"/>
+    <rect class="code c5" x="12" y="36" width="22" height="3" rx="1.5" fill="#59c8ff"/>
+    <rect class="code c6" x="0" y="44" width="16" height="3" rx="1.5" fill="#c792ea"/>
+    <rect class="cur" x="19" y="43" width="2" height="5" fill="#e6e9f0"/>
   </g>
 
-  <!-- coffee -->
-  <rect x="282" y="266" width="16" height="16" rx="3" fill="#f2f2f2"/>
-  <path d="M298 270 q7 0 7 5 q0 5 -7 5" fill="none" stroke="#f2f2f2" stroke-width="2"/>
-  <path class="steam" d="M287 260 q-4 -6 0 -12" stroke="#c9ced8" stroke-width="2" fill="none"/>
-  <path class="steam s2" d="M293 260 q4 -6 0 -12" stroke="#c9ced8" stroke-width="2" fill="none"/>
+  <!-- keyboard -->
+  <rect x="200" y="263" width="44" height="5" rx="1.5" fill="#3a4256"/>
+
+  <!-- person (side view, facing right) -->
+  <!-- far leg -->
+  <path d="M126 292 L176 294 L180 344" fill="none" stroke="#1f2a40" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M174 346 H194" stroke="#e7e9ee" stroke-width="7" stroke-linecap="round"/>
+  <!-- near leg -->
+  <path d="M120 290 L170 290 L172 342" fill="none" stroke="#28354f" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M166 346 H190" stroke="#f5f6f8" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- far arm -->
+  <path class="hand2" d="M140 226 L162 256 L204 260" fill="none" stroke="#2c3e63" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- torso (hoodie) -->
+  <g class="breath">
+    <path d="M112 292 C108 262 114 232 128 216 C138 206 154 208 158 222 C162 238 152 270 146 292 Z" fill="#344a75"/>
+    <path d="M128 216 C122 206 126 196 134 194" fill="none" stroke="#2c3e63" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- head -->
+  <g class="head">
+    <rect x="142" y="200" width="10" height="12" rx="4" fill="#e9b796"/>
+    <ellipse cx="150" cy="188" rx="15" ry="17" fill="#f1c4a3"/>
+    <path d="M164 186 L169 191 L163 193 Z" fill="#f1c4a3"/>
+    <circle cx="158" cy="184" r="1.6" fill="#2a1d18"/>
+    <path d="M155 179 L161 178" stroke="#2a1d18" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M157 197 L162 196" stroke="#c98d76" stroke-width="1.4" stroke-linecap="round"/>
+    <ellipse cx="143" cy="190" rx="3.5" ry="4.5" fill="#e3ac8b"/>
+    <path d="M134 192 C130 172 140 164 154 166 C166 167 170 174 168 180 C160 176 152 177 146 182 C144 186 141 190 138 196 Z" fill="#231915"/>
+  </g>
+
+  <!-- near arm -->
+  <path class="hand" d="M134 228 L154 260 L198 262" fill="none" stroke="#3d5688" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="hand" cx="200" cy="262" r="4.5" fill="#f1c4a3"/>
+
+  <!-- screen light on the face -->
+  <g opacity=".14"><ellipse class="glow" cx="160" cy="189" rx="8" ry="12" fill="#59c8ff"/></g>
+
+  <!-- coffee mug -->
+  <rect x="318" y="252" width="14" height="16" rx="2.5" fill="#e8e3da"/>
+  <path d="M332 256 q6 0 6 4.5 q0 4.5 -6 4.5" fill="none" stroke="#e8e3da" stroke-width="2"/>
+  <path class="steam" d="M322 248 q-3 -6 0 -12" stroke="#aab2c2" stroke-width="1.6" fill="none"/>
+  <path class="steam s2" d="M328 248 q3 -6 0 -12" stroke="#aab2c2" stroke-width="1.6" fill="none"/>
+
+  <!-- floor plant -->
+  <g class="leaf">
+    <path d="M368 302 C344 280 342 252 360 236 C372 258 374 282 368 302Z" fill="#2f9e66"/>
+    <path d="M368 302 C388 274 404 268 410 276 C400 296 384 304 368 302Z" fill="#3bb877"/>
+    <path d="M368 302 C362 268 374 240 390 230 C394 258 384 286 368 302Z" fill="#268a57"/>
+    <path d="M368 302 C350 296 334 288 330 276 C344 272 360 284 368 302Z" fill="#34ab6e"/>
+  </g>
+  <path d="M352 302 H384 L379 348 H357 Z" fill="#c8762c"/>
+  <rect x="350" y="300" width="36" height="6" rx="2" fill="#b0661f"/>
 </svg>
